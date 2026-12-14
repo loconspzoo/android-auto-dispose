@@ -61,4 +61,17 @@ dependencies {
   testImplementation(libs.test.junit)
   testImplementation(libs.build.lint.core)
   testImplementation(libs.build.lint.tests)
+
+  constraints {
+    ksp("com.google.guava:guava:33.8.0-jre")
+    compileOnly("com.google.guava:guava:33.8.0-jre")
+    compileOnly("commons-io:commons-io:2.14.0")
+    testImplementation("com.google.guava:guava:33.8.0-jre")
+    testImplementation("com.google.protobuf:protobuf-java:3.25.5")
+    testImplementation("commons-io:commons-io:2.14.0")
+    testImplementation("org.apache.commons:commons-compress:1.26.0")
+    testImplementation("org.apache.commons:commons-lang3:3.18.0")
+    testImplementation("org.apache.httpcomponents:httpclient:4.5.13")
+    testImplementation("xerces:xercesImpl:2.12.2")
+  }
 }
