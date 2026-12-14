@@ -41,4 +41,6 @@ dependencies {
   androidTestImplementation(libs.test.androidRunner)
   androidTestImplementation(libs.test.androidRules)
   androidTestUtil(libs.test.androidOrchestrator)
+
+  constraints { annotationProcessor("com.google.guava:guava:33.8.0-jre") }
 }

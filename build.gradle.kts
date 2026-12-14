@@ -81,6 +81,21 @@ tasks.dokkaHtmlMultiModule {
 val ktfmtVersion = libs.versions.ktfmt.get()
 
 allprojects {
+  configurations
+    .matching { it.name.startsWith("dokka") }
+    .configureEach {
+      project.dependencies.constraints {
+        add(name, "org.freemarker:freemarker:2.3.35")
+        add(name, "org.jsoup:jsoup:1.23.2")
+        add(name, "com.fasterxml.woodstox:woodstox-core:6.4.0")
+      }
+    }
+  configurations
+    .matching { it.name.startsWith("spotless") }
+    .configureEach {
+      project.dependencies.constraints.add(name, "com.google.guava:guava:33.8.0-jre")
+    }
+
   apply(plugin = "com.diffplug.spotless")
   val spotlessFormatters: SpotlessExtension.() -> Unit = {
     lineEndings = LineEnding.PLATFORM_NATIVE
@@ -278,6 +293,10 @@ subprojects {
   project.dependencies {
     add("errorprone", nullAwayDep)
     add("errorprone", errorProneDep)
+    constraints {
+      add("errorprone", "com.google.guava:guava:33.8.0-jre")
+      add("errorprone", "com.google.protobuf:protobuf-java:3.25.5")
+    }
   }
   project.tasks.withType<JavaCompile>().configureEach {
     options.errorprone.nullaway {

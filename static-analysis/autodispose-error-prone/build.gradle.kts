@@ -50,4 +50,10 @@ dependencies {
   testImplementation(libs.test.junit)
   testImplementation(project(":autodispose"))
   testImplementation(project(":autodispose-lifecycle"))
+
+  constraints {
+    compileOnly("com.google.guava:guava:33.8.0-jre")
+    testImplementation("com.google.guava:guava:33.8.0-jre")
+    testImplementation("com.google.protobuf:protobuf-java:3.25.5")
+  }
 }
